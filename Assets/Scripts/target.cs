@@ -40,10 +40,13 @@ public class target : MonoBehaviour
             {
                 if (hit.transform == transform)
                 {
+                    if(gameManager.isGameActive)
+                    {
+                        Destroy(gameObject);
+                        Instantiate(explosionParticle, transform.position, explosionParticle.transform.rotation);
+                        gameManager.UpdateScore(pointValue);
+                    }
 
-                    Destroy(gameObject);
-                    Instantiate(explosionParticle, transform.position, explosionParticle.transform.rotation);
-                    gameManager.UpdateScore(pointValue);
                 }
             }
 
@@ -67,9 +70,12 @@ public class target : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.CompareTag("DestroyZone"))
+        Destroy(gameObject);
+
+        if (!gameObject.CompareTag("Bad"))
         {
-            Destroy(gameObject);
+            
+            gameManager.GameOver();
         }
     }
 }
